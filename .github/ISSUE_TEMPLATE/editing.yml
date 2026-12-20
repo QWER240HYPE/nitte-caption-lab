@@ -1,0 +1,26 @@
+name: Editing problem
+description: Report a reproducible timing, text or export problem.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What steps reproduce the problem?
+      description: Include the preset, frame rate or export format if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Short fictional example
+      description: Change names and dialogue. Keep the timestamps. Do not share client material.
+      render: text
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: software
+    attributes:
+      label: Browser, operating system and editor versions
