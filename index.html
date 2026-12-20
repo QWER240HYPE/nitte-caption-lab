@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="src/studio.css">
+<title>Nitte Caption Lab</title>
+<style>
+#output{max-height:530px;min-height:130px}
+#subtitle{position:absolute;bottom:16%;width:92%;left:4%;text-align:center;font-weight:bold;font-size:clamp(16px,1.6vw,25px);line-height:1.28;white-space:pre-line;overflow-wrap:anywhere;text-shadow:0 2px 4px #000,0 0 9px #000;pointer-events:none;color:white}
+#output .listitem{cursor:pointer}
+#output p{font-size:17px;line-height:1.3;margin-top:8px}
+#output .mono{font-size:12px;color:var(--muted)}
+#editor{margin-top:14px}
+#editor input{font-family:var(--mono)}
+#editText{margin:8px 0 0}
+#profile{width:auto}
+#meter{display:flex;gap:2px;height:12px;margin:12px 0 0;overflow:hidden}
+#meter i{background:var(--accent);opacity:.65;border-radius:2px;min-width:1px}
+#meter .alert{background:var(--warn)}
+#meter .selected{opacity:1;background:white}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10"/><path d="M9 26V10h4l10 10V10h4v16h-4L13 16v10z" fill="#101217"/></svg>
+<span>Nitte <b>Caption Lab</b></span></div>
+<div class="toolbar">
+<button id="demo" class="ghost">Try sample</button>
+<label class="action"><input id="movie" type="file" accept="video/*,.mov"><span id="movieName">Add video</span></label>
+<label class="action hero"><input id="file" type="file" accept=".srt,.vtt">Open SRT / VTT</label>
+</div>
+</header>
+<main>
+<div class="spread intro">
+<div><h1>Shape the subtitles.</h1><div id="status" role="status"></div></div>
+<div class="stats"><div><b id="sourceCount">0</b><small>Source cues</small></div>
+<div><b id="count" class="accent">0</b><small>New cues</small></div>
+<div><b id="warnings" class="warn">0</b><small>To review</small></div></div>
+</div>
+<div class="grid">
+<div class="column">
+<section class="panel">
+<div class="stage"><div class="stamp">Caption preview</div><video id="video" hidden controls playsinline></video><div id="subtitle" dir="auto"></div></div>
+<div class="padded"><div class="spread"><span class="mono" id="tc"></span><div class="row"><button id="prev" aria-label="Previous caption">←</button><button id="next" aria-label="Next caption">→</button></div></div><div id="meter" aria-hidden="true"></div></div>
+</section>
+<section class="panel padded fields">
+<div class="spread"><h2>Phrase settings</h2><select id="profile" aria-label="Preset"><option value="reel">Reels</option><option value="story">Interview</option><option value="wide">Widescreen</option><option value="custom">Custom</option></select></div>
+<div class="two">
+<label>Words per cue<input id="words" aria-label="words per cue" type="number" min="1" max="50" value="5" required></label>
+<label>Characters per line<input id="columns" aria-label="line length" type="number" min="6" max="80" value="22" required></label>
+<label>Max characters / sec<input id="speed" aria-label="reading speed" type="number" min="5" max="60" value="20" required></label>
+<label>Time shift (ms)<input id="shift" aria-label="time shift" type="number" min="-359999999" max="359999999" value="0" required></label>
+</div>
+<label>Keep phrases together (comma separated)<input id="phrases" placeholder="Mira Rao, New Delhi" value="Mira Rao"></label>
+<label class="check"><input id="join" type="checkbox">Join single words across pauses up to 350 ms</label>
+<label class="check"><input id="trim" type="checkbox" checked>Trim overlaps at the next cue</label>
+<p class="hint">Splits use estimated timing. Review fast or brief captions against the original audio.</p>
+</section>
+</div>
+<div class="column">
+<section class="panel">
+<div class="spread top"><div style="min-width:0"><span class="tag">Output</span><h2 id="fileTitle"></h2></div><button id="issue">Next issue ↓</button></div>
+<div class="scroll" id="output"></div>
+<div class="spread top"><span class="hint">Plain text · UTF-8</span><div class="toolbar"><button id="vtt">Save VTT</button><button id="srt" class="hero">Save SRT ↓</button></div></div>
+</section>
+<section class="panel padded">
+<div class="spread"><h2 id="original">Edit source cue</h2><button id="undo" class="smallbtn">Undo edit</button></div>
+<form id="editor">
+<select id="sourceWord" hidden aria-label="Source word to edit" style="margin-bottom:10px"></select>
+<div class="two"><label>Source in<input id="start" required></label><label>Source out<input id="end" required></label></div>
+<label><textarea id="editText" rows="2" aria-label="Original caption" dir="auto" required></textarea></label>
+<div class="spread"><small>Changes apply to all splits of this cue.</small><button class="hero">Apply edit</button></div>
+</form>
+</section>
+</div></div></main>
+<footer><span>Offline · Files stay on this device</span><span>Brief &lt; 650 ms · Wide exceeds the line limit · Fast exceeds the reading speed</span></footer>
+<script src="src/timed-text.js"></script><script src="src/layout.js"></script><script src="src/studio.js"></script><script src="src/demo.js"></script><script src="src/app.js"></script>
+</body></html>
